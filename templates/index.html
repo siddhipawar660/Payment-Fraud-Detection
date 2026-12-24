@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Fraud Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <h2>🛡️ FraudShield AI</h2>
+        <span class="status">● System Active</span>
+    </nav>
+
+    <section class="hero">
+        <p class="tag">AI POWERED SECURITY</p>
+
+        <h1>Smart Payment<br>
+        <span>Fraud Detection</span></h1>
+
+        <p class="subtitle">
+            Protect every transaction with intelligent
+            machine learning technology.
+        </p>
+    </section>
+
+    <div class="main-card">
+
+        <h2>Transaction Analysis</h2>
+        <p class="description">
+            Enter transaction details to check for fraud.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Transaction Amount</label>
+                    <input type="number" name="amount"
+                    placeholder="Enter amount" step="any" min="0" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Transaction Hour (0-23)</label>
+                    <input type="number" name="hour"
+                    placeholder="Enter hour" min="0" max="23" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Distance</label>
+                    <input type="number" name="distance"
+                    placeholder="Enter distance" step="any" min="0" required>
+                </div>
+
+                <div class="input-group">
+                    <label>New Device</label>
+                    <select name="new_device" required>
+                        <option value="">Select Device</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group full">
+                    <label>Failed Attempts</label>
+                    <input type="number" name="failed_attempts"
+                    placeholder="Enter failed attempts" min="0" required>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Analyze Transaction →
+            </button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h3>Analysis Result</h3>
+            <p>{{ prediction }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer>
+        <p>© 2026 FraudShield AI | Machine Learning Project</p>
+        <p>Secure Payments • Smart Detection • AI Technology</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

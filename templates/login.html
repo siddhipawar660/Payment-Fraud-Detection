@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result - SecurePay AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+
+    <nav class="result-nav">
+        <h2>🔐 SecurePay AI</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="result-container">
+
+        <div class="result-card">
+
+            <div class="result-top">
+                AI POWERED SECURITY
+            </div>
+
+            {% if prediction == "Safe" %}
+
+                <div class="result-icon safe-icon">✓</div>
+
+                <h1 class="safe-heading">
+                    Transaction is Safe!
+                </h1>
+
+                <p class="result-description">
+                    Great! Our AI model has analyzed your
+                    transaction and classified it as safe.
+                </p>
+
+                <div class="result-badge safe-badge">
+                    ✓ SAFE TRANSACTION
+                </div>
+
+            {% else %}
+
+                <div class="result-icon fraud-icon">!</div>
+
+                <h1 class="fraud-heading">
+                    Fraud Detected!
+                </h1>
+
+                <p class="result-description">
+                    Warning! Our AI model has identified
+                    this transaction as potentially suspicious.
+                </p>
+
+                <div class="result-badge fraud-badge">
+                    ⚠ FRAUD ALERT
+                </div>
+
+            {% endif %}
+
+            <div class="result-info">
+
+                <h3>🛡 AI Security Analysis</h3>
+
+                <p>
+                    SecurePay AI uses Machine Learning
+                    technology to identify suspicious
+                    payment transaction patterns.
+                </p>
+
+            </div>
+
+            <div class="result-actions">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="primary-result-btn">
+                    ← Back to Dashboard
+                </a>
+
+                <a href="{{ url_for('history') }}"
+                   class="secondary-result-btn">
+                    View Transaction History
+                </a>
+
+            </div>
+
+            <p class="result-footer">
+                SecurePay AI | Smart Payment Protection
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+

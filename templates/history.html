@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History - SecurePay AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="dashboard-nav">
+    <h2>🔐 SecurePay AI</h2>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="history-container">
+
+    <h1>Transaction History</h1>
+
+    <p>View all your previous transactions.</p>
+
+    <div class="history-table-box">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Amount</th>
+                    <th>Hour</th>
+                    <th>Distance</th>
+                    <th>New Device</th>
+                    <th>Failed Attempts</th>
+                    <th>Prediction</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for t in transactions %}
+
+                <tr>
+                    <td>{{ t.id }}</td>
+
+                    <td>₹{{ "%.2f"|format(t.amount) }}</td>
+
+                    <td>{{ t.transaction_hour }}</td>
+
+                    <td>{{ t.distance }}</td>
+
+                    <td>
+                        {% if t.new_device == 1 %}
+                            Yes
+                        {% else %}
+                            No
+                        {% endif %}
+                    </td>
+
+                    <td>{{ t.failed_attempts }}</td>
+
+                    <td>
+                        {% if t.prediction == "Fraud" %}
+                            <span class="fraud-label">Fraud</span>
+                        {% else %}
+                            <span class="safe-label">Safe</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ t.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="no-data">
+                        No Transactions Found!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
+
+/* TRANSACTION HISTORY */
+
+.history-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.history-container h1 {
+    color: #60a5fa;
+}
+
+.history-table-box {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 30px;
+    background: #172342;
+    border-radius: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    color: white;
+}
+
+.history-table th {
+    background: #263b68;
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.history-table td {
+    padding: 15px 12px;
+    text-align: center;
+    border-bottom: 1px solid #33456e;
+}
+
+.history-table tr:hover {
+    background: #253453;
+}
+
+.fraud-label {
+    background: #7f1d1d;
+    color: #fecaca;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.safe-label {
+    background: #14532d;
+    color: #bbf7d0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.no-data {
+    padding: 30px !important;
+    color: #94a3b8;
+}
+
+.back-dashboard {
+    display: inline-block;
+    margin-top: 25px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: bold;
+}
